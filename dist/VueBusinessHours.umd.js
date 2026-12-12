@@ -700,7 +700,7 @@
       }, vue.toDisplayString($props.labels.unchecked), 5))
     ], 2);
   }
-  const BusinessHoursToggle = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2], ["__scopeId", "data-v-803241bb"]]);
+  const BusinessHoursToggle = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2], ["__scopeId", "data-v-70ec5763"]]);
   const [iconWidth, iconHeight, , , iconPath] = faXmarkExports.faXmark.icon;
   const _sfc_main$1 = {
     name: "BusinessHoursDay",
@@ -1093,7 +1093,7 @@
       _: 1
     });
   }
-  const BusinessHoursDay = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1], ["__scopeId", "data-v-c7e31eb0"]]);
+  const BusinessHoursDay = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1], ["__scopeId", "data-v-01597ae4"]]);
   const defaultLocalization = () => ({
     switchOpen: "Open",
     switchClosed: "Closed",

@@ -18,7 +18,8 @@ restyle the component keep working.
 - The classic switch is drawn by the package itself, with the same markup, inline styles and `.vue-js-switch` class
   names as vue-js-toggle-button.
 - The remove button's icon is an inline SVG with the same markup and size as before.
-- Installing the plugin more than once, or in more than one Vue 3 app, registers the component each time.
+- `install()` registers the component on every call, so each Vue 3 app that uses the plugin gets it. On Vue 2.7,
+  `Vue.use()` still skips a plugin it has already installed.
 
 ### Removed
 

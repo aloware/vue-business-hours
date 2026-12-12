@@ -469,7 +469,7 @@ button.add-hours {
   color: #3d4852;
 }
 
-/* Sizes Font Awesome's own stylesheet gave the remove icon */
+/* Font Awesome's sizes for the inline remove icon; its stylesheet is not loaded */
 svg:not(:root).svg-inline--fa {
   overflow: visible;
 }

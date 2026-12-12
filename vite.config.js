@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => ({
   },
   test: {
     environment: 'jsdom',
-    include: ['test/**/*.spec.js']
+    include: ['test/**/*.spec.js'],
+    env: { VUE_MAJOR: '3' }
   }
 }));

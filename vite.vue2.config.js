@@ -29,6 +29,7 @@ export default defineConfig({
   test: {
     root: '.',
     environment: 'jsdom',
-    include: ['test/**/*.spec.js']
+    include: ['test/**/*.spec.js'],
+    env: { VUE_MAJOR: '2' }
   }
 });

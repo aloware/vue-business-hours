@@ -19,8 +19,8 @@
 </template>
 
 <script>
-// Markup, inline styles and class names follow vue-js-toggle-button 1.3 (MIT, Yev Vlasenko), so pages that
-// restyle its .vue-js-switch classes keep working
+// Markup, inline styles and class names copy vue-js-toggle-button 1.3 (MIT, Yev Vlasenko); pages restyle
+// .vue-js-switch and its v-switch-* parts, so keep the names
 const COLOR_UNCHECKED = '#bfcbd9';
 const MARGIN = 3;
 const SPEED = 300;

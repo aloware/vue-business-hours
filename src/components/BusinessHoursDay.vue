@@ -158,15 +158,25 @@
 
 <script>
 /* eslint-disable vue/no-mutating-props */
-import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
-import uniqid from 'uniqid';
 import { helperMixin } from '../mixins/helperMixin';
 import { validationMixin } from '../mixins/validationMixin';
 import BusinessHoursDatalist from './BusinessHoursDatalist.vue';
 import BusinessHoursSelect from './BusinessHoursSelect.vue';
 import BusinessHoursToggle from './BusinessHoursToggle.vue';
 
-const [iconWidth, iconHeight, , , iconPath] = faXmark.icon;
+// Font Awesome Free's xmark icon (CC BY 4.0). Its own file is CommonJS, which Vite's dev server can't serve unbundled
+const REMOVE_ICON = {
+  viewBox: '0 0 384 512',
+  path:
+    'M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z'
+};
+
+// Row ids key the v-for; the time and a counter keep them unique
+let addedRows = 0;
+function newRowId() {
+  addedRows += 1;
+  return `row-${Date.now().toString(36)}-${addedRows}`;
+}
 
 export default {
   name: 'BusinessHoursDay',
@@ -222,7 +232,7 @@ export default {
       return this.variant === 'modern';
     },
     removeIcon: function() {
-      return { viewBox: `0 0 ${iconWidth} ${iconHeight}`, path: iconPath };
+      return REMOVE_ICON;
     },
     separatorText: function() {
       if (this.localization.separator) {
@@ -318,7 +328,7 @@ export default {
     },
     addRow: function() {
       this.hours.push({
-        id: uniqid(),
+        id: newRowId(),
         open: '',
         close: '',
         isOpen: true

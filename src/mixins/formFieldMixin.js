@@ -1,5 +1,6 @@
 import moment from 'moment';
 export const formFieldMixin = {
+  emits: ['input-change'],
   data() {
     return {
       selected: this.selectedTime,
@@ -107,11 +108,6 @@ export const formFieldMixin = {
         this.hours[this.index].open !== '24hrs' &&
         this.hours[this.index].close !== '24hrs'
       );
-    }
-  },
-  filters: {
-    formatTime: function(time, hourFormat24) {
-      return moment(time, 'HHmm').format(hourFormat24 ? 'HH:mm' : 'hh:mm A');
     }
   },
   methods: {

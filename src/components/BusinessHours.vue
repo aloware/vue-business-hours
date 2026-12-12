@@ -80,9 +80,11 @@ const defaultLocalization = () => ({
 
 export default {
   name: 'BusinessHours',
+  compatConfig: { MODE: 3 },
   components: {
     BusinessHoursDay
   },
+  emits: ['updated-hours'],
   props: {
     days: {
       type: Object,

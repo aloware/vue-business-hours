@@ -12,7 +12,7 @@
     <datalist :id="datalistID">
       <option v-if="isFirstRow(index)">{{ localization.t24hours }}</option>
       <option v-for="time in filteredTimes" :key="time">{{
-        time | formatTime(hourFormat24)
+        frontendTimeFormat(time)
       }}</option>
       <option v-if="showMidnightOption">{{ localization.midnight }}</option>
     </datalist>
@@ -25,6 +25,7 @@ import { helperMixin } from '../mixins/helperMixin';
 import { formFieldMixin } from '../mixins/formFieldMixin';
 export default {
   name: 'BusinessHoursDatalist',
+  compatConfig: { MODE: 3 },
   mixins: [helperMixin, formFieldMixin],
   props: {
     anyError: {

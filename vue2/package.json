@@ -1,0 +1,11 @@
+{
+  "name": "vue-business-hours-vue2-check",
+  "private": true,
+  "description": "Vue 2.7 and its tools, to run the demo and the tests on Vue 2.7. Install with npm run setup:vue2.",
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "^2.3.4",
+    "@vue/test-utils": "^1.3.6",
+    "vue": "~2.7.16",
+    "vue-template-compiler": "~2.7.16"
+  }
+}

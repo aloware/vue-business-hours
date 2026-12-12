@@ -19,7 +19,7 @@
               :value="time"
               :selected="time == selected"
               v-for="time in filteredTimes">
-        {{ time | formatTime(hourFormat24) }}
+        {{ frontendTimeFormat(time) }}
       </option>
       <option value="2400"
               v-show="showMidnightOption">
@@ -34,6 +34,7 @@ import { helperMixin } from '../mixins/helperMixin';
 import { formFieldMixin } from '../mixins/formFieldMixin';
 export default {
   name: 'BusinessHoursSelect',
+  compatConfig: { MODE: 3 },
   mixins: [helperMixin, formFieldMixin],
   props: {
     isDisabled: {

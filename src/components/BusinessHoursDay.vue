@@ -1,5 +1,5 @@
 <template>
-  <div is="transition-group" name="fade">
+  <transition-group tag="div" name="fade">
     <div v-for="({ open, close, id }, index) in hours" :key="id">
       <div
         class="flex-table row"
@@ -31,15 +31,14 @@
               anyOpen ? localization.switchOpen : localization.switchClosed
             }}</span>
           </button>
-          <ToggleButton
+          <BusinessHoursToggle
             v-else-if="showDay(index)"
             @change="
               toggleOpen();
               resetHours();
               runValidations();
             "
-            :value="anyOpen"
-            :sync="true"
+            :checked="anyOpen"
             :labels="{
               checked: localization.switchOpen,
               unchecked: localization.switchClosed
@@ -50,78 +49,72 @@
             :font-size="12"
           />
         </div>
-        <transition name="fade">
-          <div class="flex-row hours open" role="cell" v-visible="isOpenToday">
-            <BusinessHoursSelect
-              v-if="type === 'select'"
-              :name="name"
-              :input-num="inputNum('open', index)"
-              :total-inputs="totalInputs"
-              :day="day"
-              :hours="hours"
-              :time-increment="timeIncrement"
-              :index="index"
-              :selected-time="open"
-              :localization="localization"
-              :hour-format24="hourFormat24"
-              @input-change="onChangeEventHandler('open', index, $event)"
-            ></BusinessHoursSelect>
-            <BusinessHoursDatalist
-              v-if="type === 'datalist'"
-              :name="name"
-              :input-num="inputNum('open', index)"
-              :total-inputs="totalInputs"
-              :day="day"
-              :hours="hours"
-              :time-increment="timeIncrement"
-              :index="index"
-              :selected-time="open"
-              :any-error="anyError(validations[index].open)"
-              :localization="localization"
-              :hour-format24="hourFormat24"
-              @input-change="onChangeEventHandler('open', index, $event)"
-            ></BusinessHoursDatalist>
-          </div>
-        </transition>
-        <transition name="fade">
-          <div class="flex-row dash" role="cell" v-visible="isOpenToday">{{ separatorText }}</div>
-        </transition>
-        <transition name="fade">
-          <div class="flex-row hours" role="cell" v-visible="isOpenToday">
-            <BusinessHoursSelect
-              :class="{'close': checkOpenHours(index)}"
-              :isDisabled="checkOpenHours(index)"
-              :name="name"
-              :input-num="inputNum('close', index)"
-              :total-inputs="totalInputs"
-              :day="day"
-              :hours="hours"
-              :time-increment="timeIncrement"
-              :index="index"
-              :selected-time="close"
-              :localization="localization"
-              :hour-format24="hourFormat24"
-              v-if="type === 'select'"
-              @input-change="onChangeEventHandler('close', index, $event)"
-            ></BusinessHoursSelect>
-            <BusinessHoursDatalist
-              v-if="type === 'datalist'"
-              :name="name"
-              :input-num="inputNum('close', index)"
-              :total-inputs="totalInputs"
-              :day="day"
-              :hours="hours"
-              :time-increment="timeIncrement"
-              :index="index"
-              :any-error="anyError(validations[index].close)"
-              :updated-validations="validations[index].close"
-              :selected-time="close"
-              :hour-format24="hourFormat24"
-              :localization="localization"
-              @input-change="onChangeEventHandler('close', index, $event)"
-            ></BusinessHoursDatalist>
-          </div>
-        </transition>
+        <div class="flex-row hours open" role="cell" v-visible="isOpenToday">
+          <BusinessHoursSelect
+            v-if="type === 'select'"
+            :name="name"
+            :input-num="inputNum('open', index)"
+            :total-inputs="totalInputs"
+            :day="day"
+            :hours="hours"
+            :time-increment="timeIncrement"
+            :index="index"
+            :selected-time="open"
+            :localization="localization"
+            :hour-format24="hourFormat24"
+            @input-change="onChangeEventHandler('open', index, $event)"
+          ></BusinessHoursSelect>
+          <BusinessHoursDatalist
+            v-if="type === 'datalist'"
+            :name="name"
+            :input-num="inputNum('open', index)"
+            :total-inputs="totalInputs"
+            :day="day"
+            :hours="hours"
+            :time-increment="timeIncrement"
+            :index="index"
+            :selected-time="open"
+            :any-error="anyError(validations[index].open)"
+            :localization="localization"
+            :hour-format24="hourFormat24"
+            @input-change="onChangeEventHandler('open', index, $event)"
+          ></BusinessHoursDatalist>
+        </div>
+        <div class="flex-row dash" role="cell" v-visible="isOpenToday">{{ separatorText }}</div>
+        <div class="flex-row hours" role="cell" v-visible="isOpenToday">
+          <BusinessHoursSelect
+            :class="{'close': checkOpenHours(index)}"
+            :isDisabled="checkOpenHours(index)"
+            :name="name"
+            :input-num="inputNum('close', index)"
+            :total-inputs="totalInputs"
+            :day="day"
+            :hours="hours"
+            :time-increment="timeIncrement"
+            :index="index"
+            :selected-time="close"
+            :localization="localization"
+            :hour-format24="hourFormat24"
+            v-if="type === 'select'"
+            @input-change="onChangeEventHandler('close', index, $event)"
+          ></BusinessHoursSelect>
+          <BusinessHoursDatalist
+            v-if="type === 'datalist'"
+            :name="name"
+            :input-num="inputNum('close', index)"
+            :total-inputs="totalInputs"
+            :day="day"
+            :hours="hours"
+            :time-increment="timeIncrement"
+            :index="index"
+            :any-error="anyError(validations[index].close)"
+            :updated-validations="validations[index].close"
+            :selected-time="close"
+            :hour-format24="hourFormat24"
+            :localization="localization"
+            @input-change="onChangeEventHandler('close', index, $event)"
+          ></BusinessHoursDatalist>
+        </div>
         <div class="flex-row remove" role="cell" v-visible="isOpenToday">
           <button
             type="button"
@@ -129,7 +122,18 @@
             v-if="showRemoveButton()"
             @click="removeRow(index)"
           >
-            <FontAwesomeIcon icon="xmark" class="fa-sm" />
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              data-prefix="fas"
+              data-icon="xmark"
+              role="img"
+              xmlns="http://www.w3.org/2000/svg"
+              :viewBox="removeIcon.viewBox"
+              class="fa-sm svg-inline--fa fa-xmark fa-w-12"
+            >
+              <path fill="currentColor" :d="removeIcon.path"></path>
+            </svg>
           </button>
         </div>
         <div class="flex-row add" role="cell" v-visible="isOpenToday">
@@ -149,27 +153,31 @@
         >{{ errorMessage(whichTime, error) }}</li>
       </ul>
     </div>
-  </div>
+  </transition-group>
 </template>
 
 <script>
 /* eslint-disable vue/no-mutating-props */
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import uniqid from 'uniqid';
-import { ToggleButton } from 'vue-js-toggle-button';
 import { helperMixin } from '../mixins/helperMixin';
 import { validationMixin } from '../mixins/validationMixin';
 import BusinessHoursDatalist from './BusinessHoursDatalist.vue';
 import BusinessHoursSelect from './BusinessHoursSelect.vue';
+import BusinessHoursToggle from './BusinessHoursToggle.vue';
+
+const [iconWidth, iconHeight, , , iconPath] = faXmark.icon;
+
 export default {
   name: 'BusinessHoursDay',
+  compatConfig: { MODE: 3 },
   components: {
     BusinessHoursSelect,
     BusinessHoursDatalist,
-    ToggleButton,
-    FontAwesomeIcon
+    BusinessHoursToggle
   },
   mixins: [helperMixin, validationMixin],
+  emits: ['hours-change'],
   props: {
     day: {
       type: String,
@@ -212,6 +220,9 @@ export default {
   computed: {
     isModern: function() {
       return this.variant === 'modern';
+    },
+    removeIcon: function() {
+      return { viewBox: `0 0 ${iconWidth} ${iconHeight}`, path: iconPath };
     },
     separatorText: function() {
       if (this.localization.separator) {
@@ -380,8 +391,8 @@ export default {
   width: 20%;
 }
 
-.flex-row ::v-deep input,
-.flex-row ::v-deep select {
+.flex-row :deep(input),
+.flex-row :deep(select) {
   margin: 1px;
   padding: 3px 5px;
   width: 110px;
@@ -458,14 +469,36 @@ button.add-hours {
   color: #3d4852;
 }
 
+/* Sizes Font Awesome's own stylesheet gave the remove icon */
+svg:not(:root).svg-inline--fa {
+  overflow: visible;
+}
+
+.svg-inline--fa {
+  display: inline-block;
+  font-size: inherit;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+
+.svg-inline--fa.fa-w-12 {
+  width: 0.75em;
+}
+
+.fa-sm {
+  font-size: 0.875em;
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.2s ease;
 }
 
+/* Vue 2 names the entering class fade-enter, Vue 3 fade-enter-from */
 .fade-enter,
-.fade-leave-to
-  /* .component-fade-leave-active below version 2.1.8 */ {
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
 }
 
@@ -518,8 +551,8 @@ button.add-hours {
   font-size: var(--bh-font-size, 13px);
 }
 
-.business-hours-container--modern .flex-row ::v-deep input,
-.business-hours-container--modern .flex-row ::v-deep select {
+.business-hours-container--modern .flex-row :deep(input),
+.business-hours-container--modern .flex-row :deep(select) {
   width: 100%;
   height: var(--bh-control-height, 32px);
   margin: 0;
@@ -533,7 +566,7 @@ button.add-hours {
   line-height: normal;
 }
 
-.business-hours-container--modern .flex-row ::v-deep select {
+.business-hours-container--modern .flex-row :deep(select) {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-position: right 10px center;
@@ -542,8 +575,8 @@ button.add-hours {
   cursor: pointer;
 }
 
-.business-hours-container--modern .flex-row ::v-deep input:focus,
-.business-hours-container--modern .flex-row ::v-deep select:focus {
+.business-hours-container--modern .flex-row :deep(input:focus),
+.business-hours-container--modern .flex-row :deep(select:focus) {
   border-color: var(--bh-switch-on, var(--bh-switch-on-color));
   outline: 0;
 }

@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-12
+
+Runs on Vue 3 and on Vue 2.7 from the same source. The markup, class names and styles are unchanged, so pages that
+restyle the component keep working.
+
+### Changed
+
+- Needs Vue 2.7 or Vue 3. Vue 2.6 and older stay on 1.x.
+- `dist/VueBusinessHours.umd.js` and `.umd.min.js` are built for Vue 3's global build. Apps that import the package
+  through a bundler get the components from `src/`, compiled with their own Vue, as before.
+- The classic switch is drawn by the package itself, with the same markup, inline styles and `.vue-js-switch` class
+  names as vue-js-toggle-button.
+- The remove button's icon is an inline SVG with the same markup and size as before.
+- Installing the plugin more than once, or in more than one Vue 3 app, registers the component each time.
+
+### Removed
+
+- The `vue-js-toggle-button`, `@fortawesome/vue-fontawesome`, `@fortawesome/fontawesome-svg-core` and `core-js`
+  dependencies. Font Awesome's stylesheet is no longer added to the page when the remove button first shows.
+- `dist/demo.html`.
+
+### Added
+
+- `npm test` and `npm run test:vue2` run the same tests on Vue 3 and Vue 2.7; `npm run serve:vue2` serves the demo on
+  Vue 2.7.
+
 ## [1.5.1] - 2026-10-17
 
 ### Added

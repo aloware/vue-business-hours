@@ -1,11 +1,5 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import App from './App.vue';
 import BusinessHours from '../src/entry.js';
 
-Vue.use(BusinessHours);
-
-Vue.config.productionTip = false;
-
-new Vue({
-  render: h => h(App)
-}).$mount('#app');
+createApp(App).use(BusinessHours).mount('#app');

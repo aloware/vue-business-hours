@@ -1,41 +1,26 @@
-// Import vue components
 import component from './components/BusinessHours.vue';
-import { library } from '@fortawesome/fontawesome-svg-core';
-import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes';
 
-library.add(faTimes);
-
-// install function executed by Vue.use()
-function install(Vue) {
-  if (install.installed) return;
-  install.installed = true;
-  Vue.component('BusinessHours', component);
+// Vue 2.7 passes Vue to Vue.use(), Vue 3 passes the app to app.use(); both have component()
+function install(app) {
+  app.component('BusinessHours', component);
 }
 
-// Create module definition for Vue.use()
 const plugin = {
   install
 };
 
-// To auto-install when vue is found
-// eslint-disable-next-line no-redeclare
+// Registers the component when Vue 2, or Vue 3's compat build, is already on window; Vue 3's own global has no use()
 let GlobalVue = null;
 if (typeof window !== 'undefined') {
   GlobalVue = window.Vue;
 } else if (typeof global !== 'undefined') {
   GlobalVue = global.Vue;
 }
-if (GlobalVue) {
+if (GlobalVue && typeof GlobalVue.use === 'function') {
   GlobalVue.use(plugin);
 }
 
-// Inject install function into component - allows component
-// to be registered via Vue.use() as well as Vue.component()
+// Lets the component be registered with Vue.use() / app.use() as well as Vue.component() / app.component()
 component.install = install;
 
-// Export component by default
 export default component;
-
-// It's possible to expose named exports when writing components that can
-// also be used as directives, etc. - eg. import { RollupDemoDirective } from 'rollup-demo';
-// export const RollupDemoDirective = component;

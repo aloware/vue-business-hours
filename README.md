@@ -8,38 +8,52 @@ Vue component for setting business hours in an administration panel. Option to u
 
 ## Install
 
-### NPM
+Version 2 runs on Vue 3 and on Vue 2.7. Vue 2.6 and older need version 1.
 
-Install with NPM
+### From GitHub
+
+This fork is not on npm (the npm package `vue-business-hours` is the original project), so install it from a tag:
 
 ```bash
-npm install vue-business-hours
+npm install "git+https://github.com/aloware/vue-business-hours.git#v2.0.0"
 ```
 
-Then in your `main.js` or other entry point register as a plugin.
+Your bundler compiles the components from `src/` with your own Vue, so the same package works in a Vue 3 app and a
+Vue 2.7 app. It needs a Vue single-file component loader and Sass, as any Vue app has.
+
+Register it as a plugin in Vue 3:
 
 ```js
+import { createApp } from 'vue';
+import BusinessHours from 'vue-business-hours';
+
+createApp(App).use(BusinessHours).mount('#app');
+```
+
+or in Vue 2.7:
+
+```js
+import Vue from 'vue';
 import BusinessHours from 'vue-business-hours';
 
 Vue.use(BusinessHours);
 ```
 
-Or register as a component.
+Or register it as a component with `app.component('BusinessHours', BusinessHours)` (Vue 3) or
+`Vue.component('BusinessHours', BusinessHours)` (Vue 2.7).
 
-```js
-import BusinessHours from 'vue-business-hours';
+### Script tag
 
-Vue.component('BusinessHours', BusinessHours);
-```
-
-### CDN
-
-You can also add this component straight to an HTML page with a `<script>` tag along with Vue and Moment.js.
+`dist/VueBusinessHours.umd.min.js` is built for Vue 3's global build. Load it after Vue and Moment.js, with its stylesheet:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/moment@2/dist/moment.min.js"></script>
-<script src="https://unpkg.com/vue-business-hours"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aloware/vue-business-hours@v2.0.0/dist/VueBusinessHours.css" />
+<script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2/min/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/aloware/vue-business-hours@v2.0.0/dist/VueBusinessHours.umd.min.js"></script>
+<script>
+  Vue.createApp({ /* ... */ }).use(VueBusinessHours).mount('#app');
+</script>
 ```
 
 ## Usage
@@ -67,16 +81,19 @@ This component can be used for regular business hours, holiday hours and/or othe
 In your `main.js`, `App.vue` or in `<script>` tags on your HTML page.
 
 ```js
-new Vue({
-  el: '#app',
+createApp({
   data() {
     return {
       days: yourDaysObject,
       holidays: yourHolidaysObject
     };
   }
-});
+})
+  .use(BusinessHours)
+  .mount('#app');
 ```
+
+The component changes the `days` object you pass in place, so keep it in reactive data.
 
 Here's an example in an `App.vue` file fetching the `days` object with an Axios API call.
 
@@ -340,3 +357,23 @@ Example usage in `App.vue`:
 ```
 
 Check out the last example in the [demo](https://nifty-bassi-0eabe2.netlify.com/) to see this in action.
+
+## Development
+
+```bash
+npm install
+npm run serve        # the demo on Vue 3
+npm test             # the tests on Vue 3
+npm run lint
+npm run build        # dist/: the UMD bundles, their stylesheet and the ES entry
+```
+
+The same demo and tests run on Vue 2.7 from a separate install in `vue2/`, so a change can be checked on both:
+
+```bash
+npm run setup:vue2
+npm run serve:vue2
+npm run test:vue2
+```
+
+Rebuild and commit `dist/` with each release.

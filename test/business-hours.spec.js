@@ -159,6 +159,22 @@ describe('BusinessHours', () => {
     expect(days.monday).toHaveLength(1);
   });
 
+  it('gives each added row its own id', async () => {
+    const days = weekWith(mondayHours(['0900', '1200']));
+    const w = mountHours({ days });
+
+    await dayRows(w, 1).find('.add-hours').trigger('click');
+    days.monday[1].open = '1300';
+    days.monday[1].close = '1400';
+    await nextTick();
+    await dayRows(w, 1).find('.add-hours').trigger('click');
+
+    const ids = lastHours(w).monday.map(row => row.id);
+    expect(ids).toHaveLength(3);
+    expect(ids[0]).toBe('mon-0');
+    expect(new Set(ids).size).toBe(3);
+  });
+
   it('explains an opening time that comes after the closing time', () => {
     const w = mountHours({ days: weekWith(mondayHours(['1700', '0900'])) });
 

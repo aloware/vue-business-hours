@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-12
+
+### Fixed
+
+- Loads in Vite's dev server. The source imported two CommonJS modules, `uniqid` and Font Awesome's xmark icon file,
+  which the dev server sends to the browser unbundled, so the package failed to load there. Builds were not affected.
+
+### Removed
+
+- The `uniqid` and `@fortawesome/free-solid-svg-icons` dependencies. The remove icon's path is inlined, and new rows
+  get their ids from the time and a counter.
+
 ## [2.0.0] - 2026-12-12
 
 Runs on Vue 3 and on Vue 2.7 from the same source. The markup, class names and styles are unchanged, so pages that

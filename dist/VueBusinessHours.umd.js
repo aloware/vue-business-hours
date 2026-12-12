@@ -2,128 +2,6 @@
   typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory(require("moment"), require("vue")) : typeof define === "function" && define.amd ? define(["moment", "vue"], factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, global2.VueBusinessHours = factory(global2.moment, global2.Vue));
 })(this, (function(moment, vue) {
   "use strict";
-  function getDefaultExportFromCjs(x) {
-    return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
-  }
-  function getAugmentedNamespace(n) {
-    if (Object.prototype.hasOwnProperty.call(n, "__esModule")) return n;
-    var f = n.default;
-    if (typeof f == "function") {
-      var a = function a2() {
-        var isInstance = false;
-        try {
-          isInstance = this instanceof a2;
-        } catch {
-        }
-        if (isInstance) {
-          return Reflect.construct(f, arguments, this.constructor);
-        }
-        return f.apply(this, arguments);
-      };
-      a.prototype = f.prototype;
-    } else a = {};
-    Object.defineProperty(a, "__esModule", { value: true });
-    Object.keys(n).forEach(function(k) {
-      var d = Object.getOwnPropertyDescriptor(n, k);
-      Object.defineProperty(a, k, d.get ? d : {
-        enumerable: true,
-        get: function() {
-          return n[k];
-        }
-      });
-    });
-    return a;
-  }
-  var faXmark = {};
-  var hasRequiredFaXmark;
-  function requireFaXmark() {
-    if (hasRequiredFaXmark) return faXmark;
-    hasRequiredFaXmark = 1;
-    (function(exports2) {
-      Object.defineProperty(exports2, "__esModule", { value: true });
-      var prefix = "fas";
-      var iconName = "xmark";
-      var width = 384;
-      var height = 512;
-      var aliases = [128473, 10005, 10006, 10060, 215, "close", "multiply", "remove", "times"];
-      var unicode = "f00d";
-      var svgPathData = "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z";
-      exports2.definition = {
-        prefix,
-        iconName,
-        icon: [
-          width,
-          height,
-          aliases,
-          unicode,
-          svgPathData
-        ]
-      };
-      exports2.faXmark = exports2.definition;
-      exports2.prefix = prefix;
-      exports2.iconName = iconName;
-      exports2.width = width;
-      exports2.height = height;
-      exports2.ligatures = aliases;
-      exports2.unicode = unicode;
-      exports2.svgPathData = svgPathData;
-      exports2.aliases = aliases;
-    })(faXmark);
-    return faXmark;
-  }
-  var faXmarkExports = /* @__PURE__ */ requireFaXmark();
-  function commonjsRequire(path) {
-    throw new Error('Could not dynamically require "' + path + '". Please configure the dynamicRequireTargets or/and ignoreDynamicRequires option of @rollup/plugin-commonjs appropriately for this require call to work.');
-  }
-  var uniqid$1 = { exports: {} };
-  const __viteBrowserExternal = {};
-  const __viteBrowserExternal$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-    __proto__: null,
-    default: __viteBrowserExternal
-  }, Symbol.toStringTag, { value: "Module" }));
-  const require$$0 = /* @__PURE__ */ getAugmentedNamespace(__viteBrowserExternal$1);
-  var hasRequiredUniqid;
-  function requireUniqid() {
-    if (hasRequiredUniqid) return uniqid$1.exports;
-    hasRequiredUniqid = 1;
-    var pid = typeof process !== "undefined" && process.pid ? process.pid.toString(36) : "";
-    var address = "";
-    if (typeof __webpack_require__ !== "function" && typeof commonjsRequire !== "undefined") {
-      var mac = "", os = require$$0;
-      if (os.networkInterfaces) var networkInterfaces = os.networkInterfaces();
-      if (networkInterfaces) {
-        loop:
-          for (let interface_key in networkInterfaces) {
-            const networkInterface = networkInterfaces[interface_key];
-            const length = networkInterface.length;
-            for (var i = 0; i < length; i++) {
-              if (networkInterface[i] !== void 0 && networkInterface[i].mac && networkInterface[i].mac != "00:00:00:00:00:00") {
-                mac = networkInterface[i].mac;
-                break loop;
-              }
-            }
-          }
-        address = mac ? parseInt(mac.replace(/\:|\D+/gi, "")).toString(36) : "";
-      }
-    }
-    uniqid$1.exports = uniqid$1.exports.default = function(prefix, suffix) {
-      return (prefix ? prefix : "") + address + pid + now().toString(36) + (suffix ? suffix : "");
-    };
-    uniqid$1.exports.process = function(prefix, suffix) {
-      return (prefix ? prefix : "") + pid + now().toString(36) + (suffix ? suffix : "");
-    };
-    uniqid$1.exports.time = function(prefix, suffix) {
-      return (prefix ? prefix : "") + now().toString(36) + (suffix ? suffix : "");
-    };
-    function now() {
-      var time = Date.now();
-      var last = now.last || time;
-      return now.last = time > last ? time : last + 1;
-    }
-    return uniqid$1.exports;
-  }
-  var uniqidExports = requireUniqid();
-  const uniqid = /* @__PURE__ */ getDefaultExportFromCjs(uniqidExports);
   const helperMixin = {
     props: {
       localization: {
@@ -701,7 +579,15 @@
     ], 2);
   }
   const BusinessHoursToggle = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2], ["__scopeId", "data-v-70ec5763"]]);
-  const [iconWidth, iconHeight, , , iconPath] = faXmarkExports.faXmark.icon;
+  const REMOVE_ICON = {
+    viewBox: "0 0 384 512",
+    path: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+  };
+  let addedRows = 0;
+  function newRowId() {
+    addedRows += 1;
+    return `row-${Date.now().toString(36)}-${addedRows}`;
+  }
   const _sfc_main$1 = {
     name: "BusinessHoursDay",
     compatConfig: { MODE: 3 },
@@ -756,7 +642,7 @@
         return this.variant === "modern";
       },
       removeIcon: function() {
-        return { viewBox: `0 0 ${iconWidth} ${iconHeight}`, path: iconPath };
+        return REMOVE_ICON;
       },
       separatorText: function() {
         if (this.localization.separator) {
@@ -835,7 +721,7 @@
       },
       addRow: function() {
         this.hours.push({
-          id: uniqid(),
+          id: newRowId(),
           open: "",
           close: "",
           isOpen: true
@@ -1093,7 +979,7 @@
       _: 1
     });
   }
-  const BusinessHoursDay = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1], ["__scopeId", "data-v-01597ae4"]]);
+  const BusinessHoursDay = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1], ["__scopeId", "data-v-9d8c9d6c"]]);
   const defaultLocalization = () => ({
     switchOpen: "Open",
     switchClosed: "Closed",
